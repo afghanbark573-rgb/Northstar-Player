@@ -223,3 +223,14 @@ Package/application ID `com.northstar.player`; preserve permanent signing identi
 ## NEXT INTERNAL MILESTONE — PLAYER ENGINE EVALUATION
 
 The next approved implementation-sequence milestone is Milestone 3 — Player engine and service. Current live source inspection confirms that `MainActivity.kt` directly owns a Media3 ExoPlayer and stock PlayerView, pauses playback in `onStop()`, and releases it on Activity destruction; a playback service/session, custom player control layer, and Room-backed resume integration are not yet present in that Activity. The final engine remains unselected. The new `PLAYER_ENGINE_BENCHMARK.md` defines a repeatable comparison protocol for Media3, LibVLC and mpv, including the media corpus, measurements, hard gates, and Xiaomi 14 validation boundary. Do not start a Media3-only service implementation or declare an engine winner before the benchmark gate is addressed. No intermediate APK distribution.
+
+
+## PLAYBACK BENCHMARK HARNESS — 7 DECEMBER 2026
+
+- Added debug-only candidate catalogue and measurement/CSV model: `android/app/src/debug/java/com/northstar/player/benchmark/PlaybackBenchmarkCatalog.kt`.
+- Added unit tests: `android/app/src/test/java/com/northstar/player/benchmark/PlaybackBenchmarkCatalogTest.kt`. Tests cover the three candidate IDs, ten stable case IDs, required coverage, explicit not-tested semantics, validation and CSV escaping.
+- Added `android/benchmark/README.md` and blank results ledger `android/benchmark/results-template.csv`.
+- Candidates remain Media3, LibVLC and mpv. Media3 is only identified as the current app baseline; LibVLC/mpv are not integrated and no engine is selected.
+- This is the catalog/results-ledger foundation, **not yet an automated playback runner**. It does not open sample files or measure first-frame/seek timing. Do not treat its unit tests as playback compatibility evidence.
+- The latest source commit is `225672b877a7dea73999240c9f94676524691786`. CI run [47872981444](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/47872981444) is still in progress at the last check; debug unit/build and signed release build have not yet been confirmed. Several push-triggered runs are concurrently processing the successive commits. Do not call this harness CI-verified until the final-head run completes successfully.
+- No production player code, dependencies, manifest permissions, package identity or signing configuration were changed. No APK was distributed.
