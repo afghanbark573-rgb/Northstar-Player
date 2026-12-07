@@ -103,12 +103,12 @@ data class BenchmarkObservation(
         engine.id,
         caseId,
         outcome.csvValue,
-        firstFrameMs.csv(),
-        firstAudioMs.csv(),
-        seekResponseMs.csv(),
-        playbackDurationMs.csv(),
-        memoryMb.csv(),
-        batteryDropPercent.csv(),
+        firstFrameMs.toCsvCell(),
+        firstAudioMs.toCsvCell(),
+        seekResponseMs.toCsvCell(),
+        playbackDurationMs.toCsvCell(),
+        memoryMb.toCsvCell(),
+        batteryDropPercent.toCsvCell(),
         thermalNotes,
         deviceAndOs,
         buildOrLibraryVersion,
@@ -144,6 +144,7 @@ object PlaybackBenchmarkCsv {
             "\"" + replace("\"", "\"\"") + "\""
         } else this
 
-    private fun Long?.csv(): String = this?.toString().orEmpty()
-    private fun Double?.csv(): String = this?.toString().orEmpty()
 }
+
+private fun Long?.toCsvCell(): String = this?.toString().orEmpty()
+private fun Double?.toCsvCell(): String = this?.toString().orEmpty()
