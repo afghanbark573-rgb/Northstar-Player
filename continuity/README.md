@@ -149,3 +149,7 @@ Room schema v2 and v3 snapshots are now checked into the native branch at `andro
 - The asynchronous thumbnail milestone is now **CI-verified** on the corrected source. This is not physical-device acceptance. Xiaomi 14 thumbnail rendering/performance, real MediaStore/SAF provider behavior, external USB/SD, actual picker/persisted-grant lifecycle, signed install-over-existing and manual Private Library long-pull remain device gates.
 - No APK distribution. Preserve package ID `com.northstar.player`, permanent signing identity, local-first/no-auto-upload policy, AMOLED monochrome design, exactly three Library modes, and the single coordinated public release requirement.
 - Next: do not begin another coding milestone until the current device-gate plan is reviewed. Inspect the latest product specification, implementation plan and native source; define the next Main Quest, bundled Side Quests, risks, acceptance criteria and regression gates before changing code.
+
+
+## 7 December 2026 — Player milestone prepared
+Corrected thumbnail source CI is green (run [#116](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/45953446757)). The next planned work is Milestone 3 — Player engine and service. A repeatable candidate-comparison protocol is now in [PLAYER_ENGINE_BENCHMARK.md](../PLAYER_ENGINE_BENCHMARK.md) on the native branch. No playback engine has been selected; do not start a Media3-only service implementation before the benchmark gate. No APK distribution; Xiaomi 14 and physical storage gates remain outstanding.
