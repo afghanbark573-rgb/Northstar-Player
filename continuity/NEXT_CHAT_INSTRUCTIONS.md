@@ -232,3 +232,14 @@ Package/application ID `com.northstar.player`; preserve permanent signing identi
 - Milestone 3 is next in the approved sequence: benchmark Media3, LibVLC and mpv, then select an engine; add a playback service/session, queue/context model, custom controls, gestures, tracks/subtitles, resume and history.
 - Current source is still Activity-owned Media3 + stock PlayerView; Activity pauses in `onStop()` and releases on destruction. No final engine has been selected and no playback service/session is present.
 - Do not begin a Media3-only service implementation or claim engine selection before the benchmark gate. No interim APK distribution; preserve one coordinated release and all identity/signing/privacy/design guardrails.
+
+
+## PLAYBACK BENCHMARK HARNESS — 7 DECEMBER 2026
+
+- Added debug-only candidate catalogue and measurement/CSV model: `android/app/src/debug/java/com/northstar/player/benchmark/PlaybackBenchmarkCatalog.kt`.
+- Added unit tests: `android/app/src/test/java/com/northstar/player/benchmark/PlaybackBenchmarkCatalogTest.kt`. Tests cover the three candidate IDs, ten stable case IDs, required coverage, explicit not-tested semantics, validation and CSV escaping.
+- Added `android/benchmark/README.md` and blank results ledger `android/benchmark/results-template.csv`.
+- Candidates remain Media3, LibVLC and mpv. Media3 is only identified as the current app baseline; LibVLC/mpv are not integrated and no engine is selected.
+- This is the catalog/results-ledger foundation, **not yet an automated playback runner**. It does not open sample files or measure first-frame/seek timing. Do not treat its unit tests as playback compatibility evidence.
+- The latest source commit is `225672b877a7dea73999240c9f94676524691786`. CI run [47872981444](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/47872981444) is still in progress at the last check; debug unit/build and signed release build have not yet been confirmed. Several push-triggered runs are concurrently processing the successive commits. Do not call this harness CI-verified until the final-head run completes successfully.
+- No production player code, dependencies, manifest permissions, package identity or signing configuration were changed. No APK was distributed.
