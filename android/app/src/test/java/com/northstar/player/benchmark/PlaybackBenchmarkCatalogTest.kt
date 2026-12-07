@@ -31,7 +31,7 @@ class PlaybackBenchmarkCatalogTest {
     fun onlyMedia3IsMarkedAsCurrentlyIntegrated() {
         assertEquals(
             setOf("media3"),
-            PlaybackBenchmarkCatalog.engines.filter { it.adapterIntegrated }.map { it.id }.toSet()
+            PlaybackBenchmarkCatalog.engines.filter { it.currentAppBaseline }.map { it.id }.toSet()
         )
     }
 
