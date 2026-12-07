@@ -224,3 +224,11 @@ Package/application ID `com.northstar.player`; preserve permanent signing identi
 3. Thumbnail milestone is CI-verified, not device-accepted. No APK has been distributed. Do not treat CI artifact as a user install package or send it to the user without an explicit release decision.
 4. Remaining device gates: Xiaomi 14 thumbnail correctness/performance, physical MediaStore/SAF provider behavior, USB/SD, real picker/persisted-grant lifecycle, signed install-over-existing and manual Private Library long-pull. Preserve all product/release guardrails.
 5. Before any new coding, declare the next Main Quest, bundled Side Quests, exact files, risks, acceptance criteria and regression tests. Do not start another milestone by assumption.
+
+
+## Next engineering task — Player engine evaluation
+
+- Read `PLAYER_ENGINE_BENCHMARK.md` on the native branch before touching playback code.
+- Milestone 3 is next in the approved sequence: benchmark Media3, LibVLC and mpv, then select an engine; add a playback service/session, queue/context model, custom controls, gestures, tracks/subtitles, resume and history.
+- Current source is still Activity-owned Media3 + stock PlayerView; Activity pauses in `onStop()` and releases on destruction. No final engine has been selected and no playback service/session is present.
+- Do not begin a Media3-only service implementation or claim engine selection before the benchmark gate. No interim APK distribution; preserve one coordinated release and all identity/signing/privacy/design guardrails.
