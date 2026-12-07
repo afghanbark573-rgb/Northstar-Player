@@ -920,3 +920,16 @@ Package/application ID `com.northstar.player`; preserve permanent signing identi
 - Debug unit tests and debug APK build passed. Room migration instrumentation completed: **5 of 5 tests passed, 0 failed, 0 skipped**. The Gradle instrumentation task reported `BUILD SUCCESSFUL`. Instrumentation diagnostics artifact ID: `15177274942`.
 - The first release attempt failed solely during Maven Central dependency resolution (HTTP 429 for `kotlinx-coroutines-android:1.10.2`); it did not reach APK signing or signature verification. The failed release job was successfully re-run as attempt 2, job ID `146748736294`; its result is currently pending.
 - Do not mark the overall workflow green or the milestone fully CI-verified until the release retry completes, signed APK verification succeeds, and the overall run concludes successfully. No APK distribution; physical device gates remain outstanding.
+
+
+## VERIFIED CHECKPOINT — 7 DECEMBER 2026 — ASYNCHRONOUS THUMBNAILS CI COMPLETE
+
+- Corrected source SHA: `e7fa4077d9213b6e6fc8288a1529030cb8c7c251` on `phase-0/release-signing`.
+- Authoritative workflow [#116 / 45953446757](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/45953446757) completed with overall conclusion **success**, run attempt 2. Both debug and release jobs passed.
+- Debug verification: unit tests and debug APK build passed; Room migration instrumentation **5/5 passed, 0 failed, 0 skipped**. Diagnostics artifact ID `15177274942`.
+- Release verification: release keystore restored; `:app:assembleRelease` completed successfully; `apksigner verify --verbose --print-certs` succeeded. APK uses APK Signature Scheme v2, one signer, RSA 4096-bit key. Signer certificate SHA-256: `4981c9419f200ec3f21b5b9ce2a23d7f98f054dfbf6d284b20899431ac60c8f5`.
+- Signed release artifact uploaded successfully: artifact ID `16076050554`; Actions artifact URL: https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/45953446757/artifacts/16076050554. CI artifact only; it has **not** been distributed to the user or public.
+- First release attempt had Maven Central HTTP 429; retrying only the failed release job resolved the transient dependency-fetch issue. No source modification was needed after the corrected source SHA.
+- The asynchronous thumbnail milestone is now **CI-verified** on the corrected source. This is not physical-device acceptance. Xiaomi 14 thumbnail rendering/performance, real MediaStore/SAF provider behavior, external USB/SD, actual picker/persisted-grant lifecycle, signed install-over-existing and manual Private Library long-pull remain device gates.
+- No APK distribution. Preserve package ID `com.northstar.player`, permanent signing identity, local-first/no-auto-upload policy, AMOLED monochrome design, exactly three Library modes, and the single coordinated public release requirement.
+- Next: do not begin another coding milestone until the current device-gate plan is reviewed. Inspect the latest product specification, implementation plan and native source; define the next Main Quest, bundled Side Quests, risks, acceptance criteria and regression gates before changing code.
