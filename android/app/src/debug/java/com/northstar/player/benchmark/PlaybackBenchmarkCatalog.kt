@@ -3,13 +3,13 @@ package com.northstar.player.benchmark
 /**
  * Debug-only, data-driven protocol for comparing playback engines.
  *
- * This catalog deliberately does not choose an engine or add candidate dependencies.
+ * This catalog deliberately does not choose an engine or add candidate dependencies. The Media3 flag identifies the existing app baseline, not a completed automated benchmark adapter.
  * Keep benchmark fixtures and result capture separate from production playback code.
  */
 enum class BenchmarkEngine(
     val id: String,
     val displayName: String,
-    val adapterIntegrated: Boolean
+    val currentAppBaseline: Boolean
 ) {
     MEDIA3("media3", "AndroidX Media3 ExoPlayer", true),
     LIBVLC("libvlc", "LibVLC", false),
