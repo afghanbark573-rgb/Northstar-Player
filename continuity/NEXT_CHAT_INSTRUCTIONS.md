@@ -208,3 +208,10 @@ Package/application ID `com.northstar.player`; preserve permanent signing identi
 - Run #116 / `45953446757`, exact source `e7fa4077d9213b6e6fc8288a1529030cb8c7c251`: debug unit tests and debug APK compilation passed; emulator migration instrumentation remains in progress.
 - Release keystore restoration passed, but `:app:assembleRelease` stopped at Maven dependency resolution after Maven Central returned HTTP 429 for `kotlinx-coroutines-android:1.10.2`. Signature verification and artifact upload were skipped. This is a transient external repository rate limit, not evidence of a source compile failure.
 - GitHub would not rerun the failed release job while this workflow run was still active. Retry it after the run completes; do not claim CI green until the retry and instrumentation both pass.
+
+
+### Corrected-source debug verification — 7 December 2026
+
+- Run #116 / 45953446757 attempt 1 on exact source `e7fa4077d9213b6e6fc8288a1529030cb8c7c251`: debug unit tests/build passed and Room migration instrumentation passed **5/5, zero failed, zero skipped**. Diagnostics artifact ID `15177274942`.
+- Initial release attempt hit Maven Central HTTP 429 while resolving `kotlinx-coroutines-android:1.10.2`, before APK packaging/signature verification. GitHub accepted a retry of only the failed release job; attempt 2 job ID `146748736294` is running. Await signed release build/signature verification and overall run success before closing CI.
+- No APK distribution. Xiaomi 14, physical MediaStore/SAF behavior, and scrolling/memory performance remain device acceptance gates.
