@@ -215,3 +215,12 @@ Package/application ID `com.northstar.player`; preserve permanent signing identi
 - Run #116 / 45953446757 attempt 1 on exact source `e7fa4077d9213b6e6fc8288a1529030cb8c7c251`: debug unit tests/build passed and Room migration instrumentation passed **5/5, zero failed, zero skipped**. Diagnostics artifact ID `15177274942`.
 - Initial release attempt hit Maven Central HTTP 429 while resolving `kotlinx-coroutines-android:1.10.2`, before APK packaging/signature verification. GitHub accepted a retry of only the failed release job; attempt 2 job ID `146748736294` is running. Await signed release build/signature verification and overall run success before closing CI.
 - No APK distribution. Xiaomi 14, physical MediaStore/SAF behavior, and scrolling/memory performance remain device acceptance gates.
+
+
+## Current restart gate — 7 December 2026
+
+1. Start from native branch `phase-0/release-signing`, exact thumbnail source `e7fa4077d9213b6e6fc8288a1529030cb8c7c251`; inspect live branch heads and the product spec/implementation plan before coding.
+2. Corrected-source CI run [#116 / 45953446757](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/45953446757) is completed successfully (attempt 2). Debug build/unit tests passed; Room migration instrumentation 5/5; release build, apksigner verification and artifact upload passed. Diagnostics artifact ID `15177274942`; signed release artifact ID `16076050554`.
+3. Thumbnail milestone is CI-verified, not device-accepted. No APK has been distributed. Do not treat CI artifact as a user install package or send it to the user without an explicit release decision.
+4. Remaining device gates: Xiaomi 14 thumbnail correctness/performance, physical MediaStore/SAF provider behavior, USB/SD, real picker/persisted-grant lifecycle, signed install-over-existing and manual Private Library long-pull. Preserve all product/release guardrails.
+5. Before any new coding, declare the next Main Quest, bundled Side Quests, exact files, risks, acceptance criteria and regression tests. Do not start another milestone by assumption.
