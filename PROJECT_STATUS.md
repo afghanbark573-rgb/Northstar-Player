@@ -912,3 +912,11 @@ Package/application ID `com.northstar.player`; preserve permanent signing identi
 - For run #116 / `45953446757` on `e7fa4077d9213b6e6fc8288a1529030cb8c7c251`, the debug `:app:testDebugUnitTest` and `:app:assembleDebug` step has completed successfully. `:app:connectedDebugAndroidTest` is still running; instrumentation results are not yet available.
 - The release keystore restore succeeded. `:app:assembleRelease` failed at dependency resolution because Maven Central returned HTTP 429 (Too Many Requests) for `org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2`; signature verification and artifact upload were skipped. This is a repository rate-limit failure, not a Kotlin compile error.
 - A release-job retry was attempted while the debug job kept the workflow run active; GitHub rejected it with 403 because the workflow run was still running. Retry the failed release job once the workflow run completes. Do not mark this run green until both jobs and emulator tests pass.
+
+
+### Corrected-source debug verification — 7 December 2026
+
+- Run #116 / 45953446757 attempt 1 completed its debug job successfully on exact source `e7fa4077d9213b6e6fc8288a1529030cb8c7c251`.
+- Debug unit tests and debug APK build passed. Room migration instrumentation completed: **5 of 5 tests passed, 0 failed, 0 skipped**. The Gradle instrumentation task reported `BUILD SUCCESSFUL`. Instrumentation diagnostics artifact ID: `15177274942`.
+- The first release attempt failed solely during Maven Central dependency resolution (HTTP 429 for `kotlinx-coroutines-android:1.10.2`); it did not reach APK signing or signature verification. The failed release job was successfully re-run as attempt 2, job ID `146748736294`; its result is currently pending.
+- Do not mark the overall workflow green or the milestone fully CI-verified until the release retry completes, signed APK verification succeeds, and the overall run concludes successfully. No APK distribution; physical device gates remain outstanding.
