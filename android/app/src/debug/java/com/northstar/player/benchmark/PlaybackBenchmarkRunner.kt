@@ -1,5 +1,7 @@
 package com.northstar.player.benchmark
 
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.withTimeout
 
 /**
@@ -68,10 +70,11 @@ class PlaybackBenchmarkRunner(
 
         try {
             failedStage = "open"
-            session = withTimeout(operationTimeoutMs) { adapter.open(source) }
+            val openedSession = withTimeout(operationTimeoutMs) { adapter.open(source) }
+            session = openedSession
 
             failedStage = "prepare"
-            val prepared = withTimeout(operationTimeoutMs) { session.prepare() }
+            val prepared = withTimeout(operationTimeoutMs) { openedSession.prepare() }
             firstFrameMs = prepared.firstFrameMs
             firstAudioMs = prepared.firstAudioMs
             if (firstFrameMs == null) {
@@ -82,13 +85,13 @@ class PlaybackBenchmarkRunner(
             }
 
             failedStage = "play"
-            actualPlaybackMs = withTimeout(operationTimeoutMs) { session.playFor(playbackDurationMs) }
+            actualPlaybackMs = withTimeout(operationTimeoutMs) { openedSession.playFor(playbackDurationMs) }
             if (actualPlaybackMs <= 0L) {
                 throw IllegalStateException("No positive playback duration was observed")
             }
 
             failedStage = "seek"
-            val seek = withTimeout(operationTimeoutMs) { session.seekTo(seekPositionMs) }
+            val seek = withTimeout(operationTimeoutMs) { openedSession.seekTo(seekPositionMs) }
             seekResponseMs = seek.responseMs
             if (seek.responseMs < 0L || seek.landedPositionMs < 0L) {
                 throw IllegalStateException("The adapter reported an invalid seek measurement")
@@ -101,14 +104,27 @@ class PlaybackBenchmarkRunner(
             }
 
             failedStage = "metrics"
-            metrics = withTimeout(operationTimeoutMs) { session.runtimeMetrics() }
+            metrics = withTimeout(operationTimeoutMs) { openedSession.runtimeMetrics() }
+            if (metrics.memoryMb != null && (!metrics.memoryMb.isFinite() || metrics.memoryMb < 0.0)) {
+                throw IllegalStateException("The adapter reported invalid memory usage")
+            }
+            if (metrics.batteryDropPercent != null &&
+                (!metrics.batteryDropPercent.isFinite() || metrics.batteryDropPercent !in 0.0..100.0)
+            ) {
+                throw IllegalStateException("The adapter reported invalid battery usage")
+            }
             failedStage = null
+        } catch (timeout: TimeoutCancellationException) {
+            failureMessage = timeout.message ?: "Benchmark operation timed out"
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (error: Exception) {
             failureMessage = error.message ?: error::class.java.simpleName
         } finally {
-            if (session != null) {
+            val closingSession = session
+            if (closingSession != null) {
                 try {
-                    withTimeout(operationTimeoutMs) { session.close() }
+                    withTimeout(operationTimeoutMs) { closingSession.close() }
                 } catch (closeError: Exception) {
                     if (failureMessage == null) {
                         failedStage = "close"
