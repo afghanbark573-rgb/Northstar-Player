@@ -10,6 +10,6 @@ This directory contains the first, debug-only benchmark harness layer.
 
 ## Important current limitation
 
-This is the catalog and result-ledger foundation, **not yet an automated playback runner**. It does not yet open test media, instrument first-frame/seek timings, or execute LibVLC/mpv. Those adapters must be added only after dependency/licensing/ABI feasibility has been reviewed and the candidate-neutral test interface is agreed. Do not interpret these tests as playback compatibility evidence.
+This now includes a candidate-neutral runner contract and controlled basic-case orchestration (open, prepare, play, seek, metrics, close), plus fake-adapter unit tests. It still has **no concrete engine adapter**: it does not yet open real test media through Media3, LibVLC or mpv, and therefore produces no playback compatibility evidence. The next step is a debug-only Media3 adapter using the same interface, followed by a LibVLC adapter only after its exact artifact, ABI footprint and licensing/notice audit. Do not interpret the fake-adapter tests as playback compatibility evidence.
 
 Keep this package debug-only. Do not add benchmark UI, candidate libraries, or benchmark-only permissions to the production/release app without a separate review.
