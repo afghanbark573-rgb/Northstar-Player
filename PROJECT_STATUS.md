@@ -938,3 +938,16 @@ Package/application ID `com.northstar.player`; preserve permanent signing identi
 ## NEXT INTERNAL MILESTONE — PLAYER ENGINE EVALUATION
 
 The next approved implementation-sequence milestone is Milestone 3 — Player engine and service. Current live source inspection confirms that `MainActivity.kt` directly owns a Media3 ExoPlayer and stock PlayerView, pauses playback in `onStop()`, and releases it on Activity destruction; a playback service/session, custom player control layer, and Room-backed resume integration are not yet present in that Activity. The final engine remains unselected. The new `PLAYER_ENGINE_BENCHMARK.md` defines a repeatable comparison protocol for Media3, LibVLC and mpv, including the media corpus, measurements, hard gates, and Xiaomi 14 validation boundary. Do not start a Media3-only service implementation or declare an engine winner before the benchmark gate is addressed. No intermediate APK distribution.
+
+
+## Playback benchmark foundation and engine feasibility — 8 December 2026
+
+- Native branch HEAD for the benchmark foundation: `c9e3fc5746480d06b17546a6c9573748bf03a259`.
+- Corrected CI run [47873461768](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/47873461768) completed **success** on that exact SHA.
+- Debug job: JVM unit tests and debug APK build passed; Room migration instrumentation completed **5/5 passed, 0 failed, 0 skipped**.
+- Release job: signed APK build passed; `apksigner` verified APK Signature Scheme v2; signer certificate SHA-256 remains `4981c9419f200ec3f21b5b9ce2a23d7f98f054dfbf6d284b20899431ac60c8f5`; signed artifact ID `16085495153` uploaded. CI artifact only; no APK distributed.
+- The debug-only playback benchmark catalogue, validation model, CSV encoder, tests and results template are present. This is a **catalogue/results-ledger foundation**, not an automated playback runner and not playback compatibility evidence.
+- Added [PLAYER_ENGINE_BENCHMARK.md](PLAYER_ENGINE_BENCHMARK.md) and [PLAYER_ENGINE_FEASIBILITY.md](PLAYER_ENGINE_FEASIBILITY.md). Feasibility review keeps Media3 as the current baseline, LibVLC as the primary challenger, and mpv as a conditional challenger. **No final engine selected.**
+- No production playback code, dependencies, manifest entries or permissions changed. No Xiaomi 14 playback testing or user-device acceptance is claimed.
+- Next engineering step: implement a controlled, candidate-neutral benchmark runner interface and a LibVLC feasibility spike only after exact AAR version, ABI footprint and licensing/notice audit are documented. Keep mpv native integration out of scope until a concrete Media3/LibVLC gap justifies it.
+- Still outstanding: actual V01–V10 corpus playback on Xiaomi 14; physical USB/SD provider behavior; picker/persisted-grant lifecycle; signed install-over-existing; manual pull gesture; all final coordinated-release acceptance gates.
