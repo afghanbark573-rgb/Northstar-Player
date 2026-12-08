@@ -164,3 +164,7 @@ Corrected thumbnail source CI is green (run [#116](https://github.com/afghanbark
 - This is the catalog/results-ledger foundation, **not yet an automated playback runner**. It does not open sample files or measure first-frame/seek timing. Do not treat its unit tests as playback compatibility evidence.
 - The latest source commit is `225672b877a7dea73999240c9f94676524691786`. CI run [47872981444](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/47872981444) is still in progress at the last check; debug unit/build and signed release build have not yet been confirmed. Several push-triggered runs are concurrently processing the successive commits. Do not call this harness CI-verified until the final-head run completes successfully.
 - No production player code, dependencies, manifest permissions, package identity or signing configuration were changed. No APK was distributed.
+
+
+## 8 December 2026 checkpoint — playback engine work
+The playback benchmark catalogue/results-ledger foundation passed corrected CI run [47873461768](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/47873461768) on native commit `c9e3fc5746480d06b17546a6c9573748bf03a259`. See the final section of the master continuation pack and native `PLAYER_ENGINE_FEASIBILITY.md`. No engine is selected; no playback runner or device playback acceptance exists yet. Continue from the live branch and follow `NEXT_CHAT_INSTRUCTIONS.md`.
