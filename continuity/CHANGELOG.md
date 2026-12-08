@@ -234,3 +234,11 @@ The next approved implementation-sequence milestone is Milestone 3 — Player en
 - This is the catalog/results-ledger foundation, **not yet an automated playback runner**. It does not open sample files or measure first-frame/seek timing. Do not treat its unit tests as playback compatibility evidence.
 - The latest source commit is `225672b877a7dea73999240c9f94676524691786`. CI run [47872981444](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/47872981444) is still in progress at the last check; debug unit/build and signed release build have not yet been confirmed. Several push-triggered runs are concurrently processing the successive commits. Do not call this harness CI-verified until the final-head run completes successfully.
 - No production player code, dependencies, manifest permissions, package identity or signing configuration were changed. No APK was distributed.
+
+
+## 2026-12-08 — Playback benchmark foundation CI verified; engine feasibility review
+- Corrected native benchmark scaffold commit `c9e3fc5746480d06b17546a6c9573748bf03a259` passed CI run [47873461768](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/47873461768). Unit tests/debug build passed; Room migration instrumentation 5/5 passed; signed release build and apksigner verification passed.
+- Initial CI exposed a Kotlin nullable CSV helper scope error; fixed in the source commit above and verified on the exact corrected SHA.
+- Added `PLAYER_ENGINE_FEASIBILITY.md` on the native branch. Media3 remains baseline, LibVLC primary challenger, mpv conditional challenger. No engine selected.
+- Benchmark code remains debug-only catalogue/results-ledger foundation, not an automated playback runner. No production dependencies, player code or manifest changes; no APK distributed.
+- Next: candidate-neutral runner contract; audit/pin official LibVLC AAR, ABI footprint and licensing before any dependency change. Xiaomi 14 corpus testing remains unverified.
