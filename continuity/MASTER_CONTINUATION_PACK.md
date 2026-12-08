@@ -701,3 +701,41 @@ The next approved implementation-sequence milestone is Milestone 3 — Player en
 - Corrected by moving nullable numeric CSV-cell conversion helpers to file scope. Corrected native source commit: `c9e3fc5746480d06b17546a6c9573748bf03a259`.
 - Final-head workflow run [47873461768](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/47873461768) is still in progress at this checkpoint. Debug unit/build and release build/signature steps have not yet been confirmed. Do not mark the harness build-verified until this run completes successfully.
 - Harness remains only catalog + result ledger + unit tests, not an automated playback runner. No player engine is selected, no candidate dependencies added, no production playback changes, and no APK distributed.
+
+
+---
+
+# CURRENT CHECKPOINT UPDATE — 8 DECEMBER 2026
+
+## Playback benchmark scaffold: corrected CI passed
+
+- Native source HEAD: `c9e3fc5746480d06b17546a6c9573748bf03a259`.
+- CI [run #47873461768](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/47873461768) completed success on that exact SHA.
+- Debug job passed unit tests and debug build. Room migration instrumentation: 5/5 passed, 0 failed, 0 skipped.
+- Release job passed signed APK build and `apksigner` verification. Signer certificate SHA-256: `4981c9419f200ec3f21b5b9ce2a23d7f98f054dfbf6d284b20899431ac60c8f5`. Signed artifact ID: `16085495153`. Artifact is CI-only and was not distributed.
+- The initial scaffold CI caught an actual Kotlin compile error in nullable CSV serialization. The helper scope was corrected in source commit `c9e3fc5746480d06b17546a6c9573748bf03a259`; the corrected exact-head run above passed.
+
+## What the benchmark scaffold does — and does not do
+
+- Debug-only benchmark catalogue contains stable V01–V10 corpus cases, candidate identifiers (Media3, LibVLC, mpv), result/outcome states, observation fields, validation and CSV serialization.
+- Unit tests validate catalogue shape, candidate baseline metadata, result validation and CSV escaping.
+- `android/benchmark/README.md` and `android/benchmark/results-template.csv` explain and provide the ledger.
+- It is **not** an automated playback runner. It does not yet open media, measure first frame or seek latency, or execute LibVLC/mpv. Unit-test success is not codec/playback evidence.
+
+## Engine feasibility review
+
+- Added native-branch document [PLAYER_ENGINE_FEASIBILITY.md](https://github.com/afghanbark573-rgb/Northstar-Player/blob/phase-0/release-signing/PLAYER_ENGINE_FEASIBILITY.md).
+- Media3 remains the current app baseline and lowest-risk integration route; Android documents `MediaSessionService` for service-owned playback independent of Activity lifetime. Actual codec coverage still depends on the device and must be measured.
+- LibVLC is the primary challenger: VideoLAN documents an official Android AAR and broad format support. Exact artifact contents, ABI footprint, transitive notices and LGPL obligations need audit before adoption.
+- mpv is conditional: mpv-android documents useful playback/subtitle capabilities, but explicitly is not an importable AAR; integration requires native libmpv/JNI build and lifecycle work. Exact native build configuration and licensing obligations require review.
+- **No engine is selected.** No candidate dependency, production player/service code, manifest permission or APK distribution was added.
+
+## Immediate next steps
+
+1. Build a candidate-neutral benchmark runner contract that can accept an engine adapter, URI source and observation sink without binding production playback to Media3.
+2. Before any LibVLC dependency change, pin the official AAR release, inspect the actual AAR/ABI contents and APK delta, and complete dependency/license/notice review.
+3. Use the user's Xiaomi 14 and same real V01–V10 files for comparative tests. Mark unavailable samples NOT TESTED. Do not claim CI proves device playback.
+4. Only investigate mpv native integration if Media3/LibVLC evidence shows a meaningful gap or mpv-specific subtitle/rendering features justify the added complexity.
+5. Preserve no-intermediate-APK policy and the eight-area coordinated public release.
+
+Physical USB/SD behavior, actual picker/persisted-grant lifecycle, Xiaomi 14 acceptance, signed install-over-existing and manual pull gesture remain separate unverified device gates.
