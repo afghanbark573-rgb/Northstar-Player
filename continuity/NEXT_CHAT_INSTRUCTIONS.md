@@ -243,3 +243,15 @@ Package/application ID `com.northstar.player`; preserve permanent signing identi
 - This is the catalog/results-ledger foundation, **not yet an automated playback runner**. It does not open sample files or measure first-frame/seek timing. Do not treat its unit tests as playback compatibility evidence.
 - The latest source commit is `225672b877a7dea73999240c9f94676524691786`. CI run [47872981444](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/47872981444) is still in progress at the last check; debug unit/build and signed release build have not yet been confirmed. Several push-triggered runs are concurrently processing the successive commits. Do not call this harness CI-verified until the final-head run completes successfully.
 - No production player code, dependencies, manifest permissions, package identity or signing configuration were changed. No APK was distributed.
+
+
+## Latest restart instruction — 8 December 2026, after playback benchmark scaffold CI
+
+1. Inspect live native branch `phase-0/release-signing` and continuity branch heads before making changes. Latest benchmark scaffold source SHA: `c9e3fc5746480d06b17546a6c9573748bf03a259`.
+2. CI [run #47873461768](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/47873461768) passed on the exact source SHA. Debug unit tests/build passed; Room migration instrumentation 5/5 passed; signed release build and apksigner verification passed. Signer cert SHA-256 remains `4981c9419f200ec3f21b5b9ce2a23d7f98f054dfbf6d284b20899431ac60c8f5`; release artifact ID `16085495153` (CI-only; no distribution).
+3. Read `PLAYER_ENGINE_BENCHMARK.md`, `PLAYER_ENGINE_FEASIBILITY.md`, `android/benchmark/README.md` and native `PROJECT_STATUS.md`. Benchmark scaffold is a debug-only catalogue/results ledger, not an automated runner.
+4. No playback engine is selected. Media3 remains current baseline, LibVLC primary challenger, mpv conditional challenger. Do not add dependencies or implement production service code until the comparison and licensing gates are addressed.
+5. Next task: design candidate-neutral benchmark runner/adapter contract and define how test-only adapters open identical local MediaStore/SAF URIs and report timing/errors. Then audit a pinned official LibVLC AAR, native ABI footprint, final APK size delta, and all dependency license/notice obligations before adding it.
+6. Keep mpv out of integration until a demonstrated Media3/LibVLC gap or required styled-subtitle feature justifies JNI/native build complexity. Its Android port is not an importable AAR.
+7. Xiaomi 14 playback corpus testing remains unverified. Physical USB/SD provider behavior, actual picker/persisted-grant lifecycle, signed install-over-existing and manual pull gesture remain separate device gates.
+8. Preserve package ID/signing identity, local-first privacy, AMOLED black-and-white design, exactly three library modes, eight product areas as one coordinated release, and no intermediate APK distribution. Never claim device acceptance from CI.
