@@ -19,6 +19,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.lifecycleScope
 import androidx.media3.ui.PlayerView
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
@@ -203,6 +204,8 @@ class PlaybackBenchmarkActivity : ComponentActivity() {
                     if (observation.notes.isNotBlank()) append("Notes: ${observation.notes}")
                 }
                 statusText.text = measured
+            } catch (cancelled: CancellationException) {
+                throw cancelled
             } catch (error: Exception) {
                 statusText.text = "Benchmark could not run: ${error.message ?: error::class.java.simpleName}"
             } finally {
