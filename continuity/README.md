@@ -172,3 +172,7 @@ The playback benchmark catalogue/results-ledger foundation passed corrected CI r
 
 ## 11 December 2026 — first concrete adapter
 The debug-only candidate-neutral runner and Media3 adapter are now present. See the latest native `PROJECT_STATUS.md` and the 11 December section in the master continuation pack for exact commit and CI state. The adapter has not yet been run against real media; no compatibility result or engine selection is claimed.
+
+
+## Latest checkpoint — 11 December 2026
+The debug-only Media3 benchmark driver is now CI-verified on exact native source/documentation HEAD `e7d8184e87b558233ea96d3bc52a317cacd20827`. Workflow [48755892926](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48755892926) passed JVM unit tests, debug build, API 35 instrumentation (5/5), signed release build and signature verification. This is CI evidence only: no actual media playback or Xiaomi 14 acceptance is claimed. See the latest section of [MASTER_CONTINUATION_PACK.md](MASTER_CONTINUATION_PACK.md) and the native [PROJECT_STATUS.md](https://github.com/afghanbark573-rgb/Northstar-Player/blob/phase-0/release-signing/PROJECT_STATUS.md). Next gate is real V01–V03 testing on the Xiaomi 14. No APK distributed.
