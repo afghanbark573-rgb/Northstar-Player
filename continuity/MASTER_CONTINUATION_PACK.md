@@ -770,3 +770,33 @@ Physical USB/SD behavior, actual picker/persisted-grant lifecycle, Xiaomi 14 acc
 
 ### Commit-reference clarification — 11 December 2026
 The 11 December status documentation update itself is native commit `88a8805c151b558a88d1d83e6c5485a058eab3c5`. It changes `PROJECT_STATUS.md` only; the latest Android source/documentation head remains `cfa9a64ea5f062b8d6f9edafb324a8330dbe5d5a`, validated by exact-head CI run [48754501617](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48754501617), which was still running at this checkpoint.
+
+
+---
+
+# CURRENT CHECKPOINT UPDATE — 11 DECEMBER 2026 — DEBUG MEDIA3 DRIVER CI VERIFIED
+
+## Source implementation
+
+- Native branch `phase-0/release-signing` source/documentation HEAD: `e7d8184e87b558233ea96d3bc52a317cacd20827`.
+- Added debug-only `PlaybackBenchmarkActivity.kt`, registered only in `src/debug/AndroidManifest.xml` as a separate launcher entry. It is not part of production manifest or Library navigation.
+- Driver selects local video through Android's system picker, attempts a persistable read grant, allows manual V01–V03 assignment, accepts a seek target in milliseconds, runs one five-second Media3 pass, displays measurements and exports CSV.
+- The Activity does not inspect codecs or containers; matching a file to V01/V02/V03 is a manual assertion. If a provider does not offer a persistable grant, access may be temporary for the current Activity session.
+- README records how to invoke the debug launcher and the boundaries of each measurement.
+
+## Exact-head CI evidence
+
+- Workflow [48755892926](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48755892926) completed overall **success** on exact source/documentation HEAD `e7d8184e87b558233ea96d3bc52a317cacd20827`.
+- Debug job: `:app:testDebugUnitTest` and `:app:assembleDebug` passed; Room migration/database instrumentation passed **5/5, 0 failed, 0 skipped** on API 35 emulator.
+- Release job: `:app:assembleRelease` passed; `apksigner` verified APK Signature Scheme v2.
+- Permanent signer unchanged: one RSA 4096-bit signer; certificate SHA-256 `4981c9419f200ec3f21b5b9ce2a23d7f98f054dfbf6d284b20899431ac60c8f5`.
+- Artifacts: instrumentation diagnostics `16507582802`; Room schema `16507329646`; debug APK `16507229561`; signed release APK `16507056535`. CI-only artifacts; **no APK distributed**.
+
+## Evidence boundary and next gate
+
+- CI proves source compilation, JVM tests, emulator instrumentation and signed release packaging. It does **not** prove codec compatibility or real-media behavior.
+- No V01–V03 files have yet been run through the adapter; no Xiaomi 14 acceptance is claimed.
+- Next: user-device validation of V01–V03 using the exact benchmark corpus, with observations for first frame, optional audio start, five-second playback progression, seek callback/landing position and process PSS. Check actual URI/grant behavior. Treat missing corpus media or unavailable metrics as NOT TESTED, never as zero or pass.
+- Seek response remains Media3 discontinuity callback latency, not first decoded frame after seek. Battery delta, track switching, subtitle rendering, rotation, long-run thermal behavior and stall rate remain outside this basic pass.
+- If the driver or any real case fails, diagnose and fix before extending to V04–V10. LibVLC still requires pinned AAR/ABI/dependency/license audit before integration; mpv stays conditional. No engine selected.
+- Preserve package/signing identity, local-first privacy, AMOLED monochrome design, exactly three Library modes, eight product areas in one coordinated public release, and no intermediate APK distribution. Other device gates (USB/SD, persisted SAF lifecycle, signed install-over-existing and Private Library long-pull) remain separate.
