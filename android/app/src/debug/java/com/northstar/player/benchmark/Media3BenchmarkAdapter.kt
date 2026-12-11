@@ -77,7 +77,7 @@ private class Media3BenchmarkSession(
             renderTimeMs: Long
         ) {
             val start = startedAtElapsedMs ?: return
-            if (!firstFrame.isCompleted) firstFrame.complete((renderTimeMs - start).coerceAtLeast(0L))
+            if (!firstFrame.isCompleted) firstFrame.complete((SystemClock.elapsedRealtime() - start).coerceAtLeast(0L))
         }
 
         override fun onAudioPositionAdvancing(
