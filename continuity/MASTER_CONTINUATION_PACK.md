@@ -800,3 +800,11 @@ The 11 December status documentation update itself is native commit `88a8805c151
 - Seek response remains Media3 discontinuity callback latency, not first decoded frame after seek. Battery delta, track switching, subtitle rendering, rotation, long-run thermal behavior and stall rate remain outside this basic pass.
 - If the driver or any real case fails, diagnose and fix before extending to V04–V10. LibVLC still requires pinned AAR/ABI/dependency/license audit before integration; mpv stays conditional. No engine selected.
 - Preserve package/signing identity, local-first privacy, AMOLED monochrome design, exactly three Library modes, eight product areas in one coordinated public release, and no intermediate APK distribution. Other device gates (USB/SD, persisted SAF lifecycle, signed install-over-existing and Private Library long-pull) remain separate.
+
+
+## Follow-up correction — first-frame clock domain — 11 December 2026
+
+- Review after the debug driver CI pass found a measurement defect in `Media3BenchmarkAdapter`: `onRenderedFirstFrame`'s `renderTimeMs` was subtracted from an `elapsedRealtime()` start marker. These clock domains are not interchangeable.
+- Corrected first-frame measurement to sample `SystemClock.elapsedRealtime()` at callback arrival, matching the start marker and audio-start timing. Native source commit: `ba14b2c67472eca4bac78d41f4ceeae50c0d4343`.
+- Follow-up exact-head CI [48758479887](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48758479887) is still in progress at this note. Release job failed at dependency resolution because Maven Central returned HTTP 429 for `kotlinx-coroutines-android:1.10.2`; no Kotlin source failure was reported. Debug unit-test/build step was still running; instrumentation had not started.
+- Wait for the workflow to finish; retry only the failed release job after run completion. Do not change code to address an external Maven rate limit. The clock correction is not CI-verified until debug tests/build, instrumentation and signed release/apksigner verification pass.
