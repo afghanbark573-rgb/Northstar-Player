@@ -266,3 +266,7 @@ Package/application ID `com.northstar.player`; preserve permanent signing identi
 5. Next task: after exact-head CI, create a minimal debug-only driver/screen or instrumentation fixture to select local corpus media and invoke the Media3 adapter. Add real playback measurements for V01–V03 first, with identical URI access and explicit NOT_TESTED for unavailable corpus files. Do not treat fake-adapter unit tests as decoder evidence.
 6. Keep LibVLC as primary challenger but do not add dependency until exact AAR version, ABI contents, APK size delta, transitive components and license/notice obligations are audited. mpv stays conditional; no engine selection yet.
 7. Preserve local-first privacy, package ID/signing identity, no intermediate APK distribution, exactly three Library modes, eight coordinated product areas and all outstanding USB/SD, SAF, install-over-existing and pull-gesture device gates.
+
+
+### Commit-reference clarification — 11 December 2026
+The 11 December status documentation update itself is native commit `88a8805c151b558a88d1d83e6c5485a058eab3c5`. It changes `PROJECT_STATUS.md` only; the latest Android source/documentation head remains `cfa9a64ea5f062b8d6f9edafb324a8330dbe5d5a`, validated by exact-head CI run [48754501617](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48754501617), which was still running at this checkpoint.
