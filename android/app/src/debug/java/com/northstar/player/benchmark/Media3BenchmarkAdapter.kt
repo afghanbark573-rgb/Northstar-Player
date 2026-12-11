@@ -41,9 +41,10 @@ class Media3BenchmarkAdapter(
     override suspend fun open(source: BenchmarkMediaSource): PlaybackBenchmarkSession {
         checkMainThread()
         val uri = Uri.parse(source.uri)
-        require(uri.scheme == "content" || uri.scheme == "file" || uri.scheme == "https" || uri.scheme == "http") {
+        require(uri.scheme == "content" || uri.scheme == "file") {
             "Unsupported media URI scheme: ${uri.scheme}"
         }
+        check(playerView.player == null) { "PlayerView already has an attached player" }
         val player = ExoPlayer.Builder(appContext).build()
         playerView.useController = false
         playerView.player = player
