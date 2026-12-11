@@ -1,29 +1,42 @@
 # Internal playback benchmark harness
 
-This directory contains the first, debug-only benchmark harness layer.
+This directory contains the debug-only playback benchmark harness.
 
-- The candidate catalogue is in `android/app/src/debug/java/com/northstar/player/benchmark/PlaybackBenchmarkCatalog.kt`.
-- Unit tests validate the test catalogue, candidate coverage, "not tested" semantics, measurement validation and CSV escaping.
-- The initial candidate list is Media3, LibVLC and mpv. Media3 is the current app baseline; LibVLC and mpv are not integrated.
+- Candidate catalogue: `android/app/src/debug/java/com/northstar/player/benchmark/PlaybackBenchmarkCatalog.kt`.
+- Candidate-neutral runner: `PlaybackBenchmarkRunner.kt`.
+- Media3 adapter: `Media3BenchmarkAdapter.kt`.
+- Manual driver screen: `PlaybackBenchmarkActivity.kt`.
+- The candidate list is Media3, LibVLC and mpv. Media3 is the current app baseline; LibVLC and mpv are not integrated.
 - The ten case IDs are defined once in code and match `PLAYER_ENGINE_BENCHMARK.md`.
 - Result rows preserve missing values as blank. A missing value is not zero, and a `not_tested` row is never a pass.
 
-## Important current limitation
+## Running the debug-only Media3 driver
 
-This now includes a candidate-neutral runner contract and controlled basic-case orchestration (open, prepare, play, seek, metrics, close), plus fake-adapter unit tests. It still has **no concrete engine adapter**: it does not yet open real test media through Media3, LibVLC or mpv, and therefore produces no playback compatibility evidence. The next step is a debug-only Media3 adapter using the same interface, followed by a LibVLC adapter only after its exact artifact, ABI footprint and licensing/notice audit. Do not interpret the fake-adapter tests as playback compatibility evidence.
+1. Install/run a **debug build only**. The benchmark screen is registered only in `src/debug/AndroidManifest.xml`; it is not an exported activity.
+2. Open `PlaybackBenchmarkActivity` from an internal debug launcher or test entry point. It is intentionally not linked from the production Library UI.
+3. Choose a local video through the system document picker. The driver attempts to persist the read grant; if the provider does not support persistable grants, the URI can still be used for the current Activity session.
+4. Select the matching V01, V02 or V03 corpus case. The driver does not inspect or verify the file's codec/container; the case assignment is a manual assertion.
+5. Set a seek target that is within the file duration, then run. Each pass plays for five seconds, seeks, samples process PSS, and releases the player.
+6. Export the collected rows as CSV using the system document picker.
 
-Keep this package debug-only. Do not add benchmark UI, candidate libraries, or benchmark-only permissions to the production/release app without a separate review.
+The Activity is not linked into the regular app navigation. A developer must invoke it from a debug-only entry point or instrumentation tooling. No new runtime permission is added; file access is mediated by the system picker.
 
+## Measurement boundaries
 
-## Media3 adapter — debug-only
+- First-frame time is measured from the adapter's start marker to Media3's rendered-first-frame callback.
+- First-audio time is nullable and is based on Media3 audio-position advancement, with a one-second grace window after first frame.
+- Playback duration is wall-clock time; the adapter also checks that media position advanced and playback remained active (or reached end-of-file).
+- Seek response is measured to Media3's seek discontinuity callback and includes the reported landed timeline position. It is **not** time-to-first-decoded-frame after seeking.
+- Memory is process PSS at the end of the pass. Battery delta is not measured.
+- The basic suite does not yet test track switching, subtitle rendering, rotation, long-run thermal behavior or continuous stall rate.
 
-- Concrete adapter: `android/app/src/debug/java/com/northstar/player/benchmark/Media3BenchmarkAdapter.kt`.
-- Requires a visible `PlayerView` owned by the benchmark Activity and must be called from the main thread.
-- Accepts only local `content://` and `file://` URIs; it does not fetch remote media.
-- Uses Media3 analytics callbacks for first rendered video frame and first audio-position advancement. Audio startup is nullable (for silent/no-audio media) and uses a 1-second grace window after first frame.
-- Measures wall-clock playback interval, verifies that media position advanced and the player is active at the end, records seek discontinuity response/landed timeline position, and samples process PSS memory.
-- Battery delta is not currently measured. Seek response currently measures Media3's seek discontinuity callback, not the time to first decoded frame after seeking. The basic runner does not yet validate track switching, subtitle rendering, rotation, long-run thermal behavior or continuous stall rate.
-- Runner and adapter are not yet connected to a benchmark screen or invoked against real media. The next step is a debug-only screen/driver and controlled device runs; no real playback compatibility result is available yet.
-- Unit tests use fake adapters. Passing fake-adapter tests validates orchestration and cleanup only, not ExoPlayer decoder compatibility.
+Fake-adapter unit tests validate orchestration and cleanup only. They are not playback compatibility evidence. CI compilation does not establish decoder compatibility on a physical device. Run controlled V01–V03 tests on the Xiaomi 14 before drawing conclusions.
 
-The adapter and runner are excluded from release source sets. The production dependency graph and manifest remain unchanged.
+## Candidate status and safety
+
+- Media3 is the only concrete adapter at present.
+- LibVLC remains blocked pending a pinned artifact audit covering actual AAR contents, ABI footprint, dependency tree, notices and LGPL obligations.
+- mpv remains conditional pending a justified need and a separate native integration/licensing assessment.
+- No candidate engine has been selected.
+- Keep all benchmark classes and the Activity debug-only. Do not add benchmark UI, candidate libraries, or benchmark-only permissions to production/release.
+- No APK distribution is authorized by this harness work.
