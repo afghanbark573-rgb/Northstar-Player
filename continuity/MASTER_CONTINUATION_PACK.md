@@ -766,3 +766,7 @@ Physical USB/SD behavior, actual picker/persisted-grant lifecycle, Xiaomi 14 acc
 - No production playback code, dependency, manifest or permission changes. No benchmark screen yet, no real media playback through the adapter, and no Xiaomi 14 acceptance.
 - Next: verify exact-head CI; add a minimal debug-only driver to invoke Media3 adapter with local corpus files; improve seek/startup measurement semantics; then audit a pinned LibVLC AAR, native ABI footprint, transitive dependencies and license/notice obligations before integration.
 - Preserve no-intermediate-APK distribution, permanent signing identity, local-first/no-auto-upload behavior, exactly three Library modes and the one coordinated public release requirement. USB/SD, persisted SAF lifecycle, install-over-existing and manual pull gesture remain independent physical-device gates.
+
+
+### Commit-reference clarification — 11 December 2026
+The 11 December status documentation update itself is native commit `88a8805c151b558a88d1d83e6c5485a058eab3c5`. It changes `PROJECT_STATUS.md` only; the latest Android source/documentation head remains `cfa9a64ea5f062b8d6f9edafb324a8330dbe5d5a`, validated by exact-head CI run [48754501617](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48754501617), which was still running at this checkpoint.
