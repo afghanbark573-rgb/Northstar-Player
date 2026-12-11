@@ -270,3 +270,14 @@ Package/application ID `com.northstar.player`; preserve permanent signing identi
 
 ### Commit-reference clarification — 11 December 2026
 The 11 December status documentation update itself is native commit `88a8805c151b558a88d1d83e6c5485a058eab3c5`. It changes `PROJECT_STATUS.md` only; the latest Android source/documentation head remains `cfa9a64ea5f062b8d6f9edafb324a8330dbe5d5a`, validated by exact-head CI run [48754501617](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48754501617), which was still running at this checkpoint.
+
+
+## Latest restart instructions — 11 December 2026, debug Media3 driver CI passed
+
+1. Inspect live native and continuity branch heads first. Native source/documentation HEAD is `e7d8184e87b558233ea96d3bc52a317cacd20827`; native `PROJECT_STATUS.md` was updated afterward in commit `cc89aa5456bf6579ac780042ea29a8364826612a`.
+2. Exact-head CI [48755892926](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48755892926) completed success on `e7d8184e87b558233ea96d3bc52a317cacd20827`: unit tests/debug APK passed; API 35 instrumentation 5/5 passed, 0 failures/skips; signed release build and apksigner verification passed. Certificate SHA-256 remains `4981c9419f200ec3f21b5b9ce2a23d7f98f054dfbf6d284b20899431ac60c8f5`.
+3. Driver: `android/app/src/debug/java/com/northstar/player/benchmark/PlaybackBenchmarkActivity.kt`; debug launcher only; instructions in `android/benchmark/README.md`. It selects local video, manually assigns V01–V03, runs five seconds, seeks, samples PSS, and exports CSV. No codec/container verification is performed.
+4. Do not claim actual playback compatibility: no real media has been run and no Xiaomi 14 acceptance exists. CI artifacts (diagnostics 16507582802, Room schema 16507329646, debug APK 16507229561, signed release APK 16507056535) are CI-only; do not distribute APKs.
+5. Next gate: controlled Xiaomi 14 V01–V03 tests using the fixed corpus and the debug driver. Capture CSV plus device observations; mark unavailable files/metrics NOT TESTED. Validate local content URI and persisted/temporary grant behavior. Seek measurement is discontinuity callback latency, not first decoded frame; audio may be null; battery is not measured.
+6. If real tests expose bugs or invalid metrics, fix the debug harness and rerun exact-head CI before V04–V10. Do not add LibVLC until pinned AAR/ABI/dependency/license audit is complete; mpv remains conditional; no engine selected.
+7. Keep physical USB/SD, persisted SAF lifecycle, signed install-over-existing and Private Library long-pull separate. Preserve package/signing identity, local-first privacy, AMOLED monochrome design, three Library modes, eight-area coordinated release and no intermediate APK distribution.
