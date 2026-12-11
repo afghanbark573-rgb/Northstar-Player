@@ -13,13 +13,13 @@ This directory contains the debug-only playback benchmark harness.
 ## Running the debug-only Media3 driver
 
 1. Install/run a **debug build only**. The benchmark screen is registered only in `src/debug/AndroidManifest.xml`; it is not an exported activity.
-2. Open `PlaybackBenchmarkActivity` from an internal debug launcher or test entry point. It is intentionally not linked from the production Library UI.
+2. Launch the separate **Playback benchmark (debug)** app icon. It is a second launcher entry supplied only by the debug manifest; it does not add a menu item or screen to the production app.
 3. Choose a local video through the system document picker. The driver attempts to persist the read grant; if the provider does not support persistable grants, the URI can still be used for the current Activity session.
 4. Select the matching V01, V02 or V03 corpus case. The driver does not inspect or verify the file's codec/container; the case assignment is a manual assertion.
 5. Set a seek target that is within the file duration, then run. Each pass plays for five seconds, seeks, samples process PSS, and releases the player.
 6. Export the collected rows as CSV using the system document picker.
 
-The Activity is not linked into the regular app navigation. A developer must invoke it from a debug-only entry point or instrumentation tooling. No new runtime permission is added; file access is mediated by the system picker.
+The Activity is exposed as a second launcher icon only in debug builds. It is not registered in the main manifest and is absent from release builds. No new runtime permission is added; file access is mediated by the system picker.
 
 ## Measurement boundaries
 
