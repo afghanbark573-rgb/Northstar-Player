@@ -983,3 +983,13 @@ The 11 December status documentation update itself is native commit `88a8805c151
 - No new engine dependency or production playback/library change was made. Media3 remains current baseline; LibVLC remains the primary challenger pending pinned AAR/ABI/dependency/license audit; mpv remains conditional. No engine selected.
 - Next gate: real controlled V01–V03 playback observations on Xiaomi 14, including file URI access/grant behavior and review of measurement validity. The driver is currently manually invoked from its separate debug launcher. If any real playback case fails or a measurement is unreliable, fix and rerun CI before expanding to V04–V10.
 - Other independent device gates remain: physical USB/SD behavior, actual picker/persisted-grant lifecycle, signed install-over-existing, and manual Private Library long-pull. Preserve local-first privacy, package/signing identity, AMOLED monochrome direction, exactly three Library modes, eight coordinated product areas and no intermediate APK distribution.
+
+
+## First-frame clock correction — CI pending — 11 December 2026
+
+- Review of the debug Media3 adapter found that `AnalyticsListener.onRenderedFirstFrame`'s `renderTimeMs` was being subtracted from an `elapsedRealtime()` start marker. Those are different clock domains and could yield invalid first-frame latency.
+- Corrected the adapter to sample `SystemClock.elapsedRealtime()` when the rendered-first-frame callback arrives, matching the start marker and the audio-start measurement.
+- Source commit: `ba14b2c67472eca4bac78d41f4ceeae50c0d4343`.
+- Exact-head workflow [48758479887](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48758479887) is still in progress. The release job failed during dependency resolution because Maven Central returned HTTP 429 for `kotlinx-coroutines-android:1.10.2`; this is an external rate-limit failure before release packaging, not a Kotlin/source compilation error. The debug job's unit-test/build step is still running; instrumentation has not started.
+- Do not mark the clock correction CI-verified until the debug job and a successful signed-release/apksigner job complete. Retry only the failed release job after the workflow run completes; do not change source for the Maven 429 alone.
+- No actual media playback or Xiaomi 14 acceptance is claimed.
