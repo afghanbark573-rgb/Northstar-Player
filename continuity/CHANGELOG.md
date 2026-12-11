@@ -260,3 +260,10 @@ The next approved implementation-sequence milestone is Milestone 3 — Player en
 - Signer certificate SHA-256 unchanged: `4981c9419f200ec3f21b5b9ce2a23d7f98f054dfbf6d284b20899431ac60c8f5`.
 - CI artifacts: diagnostics `16507582802`, Room schema `16507329646`, debug APK `16507229561`, signed release APK `16507056535`. Artifacts were not distributed.
 - No actual media playback or Xiaomi 14 acceptance is claimed. Next gate is real V01–V03 user-device validation. No engine selected; LibVLC audit remains outstanding; mpv remains conditional.
+
+
+## 11 December 2026 — Media3 first-frame timing correction under CI
+
+- Corrected first-frame latency to use `SystemClock.elapsedRealtime()` at callback arrival, matching the start marker; removed subtraction of a wall-clock render timestamp from a monotonic clock.
+- Native source commit `ba14b2c67472eca4bac78d41f4ceeae50c0d4343`.
+- Follow-up CI run [48758479887](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48758479887) pending. Release dependency resolution hit Maven Central HTTP 429 for coroutines; debug build/test step was still running. Retry failed release job only after workflow completion. No Xiaomi 14 playback result.
