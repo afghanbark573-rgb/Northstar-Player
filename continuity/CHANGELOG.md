@@ -242,3 +242,12 @@ The next approved implementation-sequence milestone is Milestone 3 — Player en
 - Added `PLAYER_ENGINE_FEASIBILITY.md` on the native branch. Media3 remains baseline, LibVLC primary challenger, mpv conditional challenger. No engine selected.
 - Benchmark code remains debug-only catalogue/results-ledger foundation, not an automated playback runner. No production dependencies, player code or manifest changes; no APK distributed.
 - Next: candidate-neutral runner contract; audit/pin official LibVLC AAR, ABI footprint and licensing before any dependency change. Xiaomi 14 corpus testing remains unverified.
+
+
+## 2026-12-11 — Candidate-neutral runner and Media3 adapter
+- Added debug-only `PlaybackBenchmarkRunner` and adapter/session interfaces, plus fake-adapter tests for success, seek accuracy, open failure, missing frame and cancellation cleanup.
+- Added debug-only `Media3BenchmarkAdapter` using existing Media3 and a visible `PlayerView`; local content/file URIs only. No new engine dependency.
+- Documented measurement limits: audio start may be null, battery not measured, seek timing is discontinuity response rather than first post-seek frame, and no track/subtitle/rotation/thermal suite yet. No real media executed; no compatibility evidence.
+- Run [48753907979](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48753907979) on `fdceb055...`: debug unit/build passed; release signed build and apksigner v2 passed; artifact ID `16504218515`; instrumentation still pending at checkpoint.
+- Local-only URI hardening commit `94a625440749adcbf3c12d3fd77898e37091e96b`; run [48754481119](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48754481119) pending. Latest head `cfa9a64ea5f062b8d6f9edafb324a8330dbe5d5a`; exact-head run [48754501617](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48754501617) pending.
+- No engine selected, no production changes, no APK distributed, and no physical device acceptance.
