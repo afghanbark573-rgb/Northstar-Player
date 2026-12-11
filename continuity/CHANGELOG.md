@@ -251,3 +251,12 @@ The next approved implementation-sequence milestone is Milestone 3 — Player en
 - Run [48753907979](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48753907979) on `fdceb055...`: debug unit/build passed; release signed build and apksigner v2 passed; artifact ID `16504218515`; instrumentation still pending at checkpoint.
 - Local-only URI hardening commit `94a625440749adcbf3c12d3fd77898e37091e96b`; run [48754481119](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48754481119) pending. Latest head `cfa9a64ea5f062b8d6f9edafb324a8330dbe5d5a`; exact-head run [48754501617](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48754501617) pending.
 - No engine selected, no production changes, no APK distributed, and no physical device acceptance.
+
+
+## 11 December 2026 — Debug Media3 benchmark driver CI verified
+
+- Native source/documentation HEAD `e7d8184e87b558233ea96d3bc52a317cacd20827` adds a debug-only launcher Activity for local V01–V03 manual assignment, Media3 run, measurements and CSV export.
+- Exact-head workflow [48755892926](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48755892926) passed: JVM unit tests, debug build, API 35 instrumentation 5/5 with zero failures/skips, signed release build and apksigner verification.
+- Signer certificate SHA-256 unchanged: `4981c9419f200ec3f21b5b9ce2a23d7f98f054dfbf6d284b20899431ac60c8f5`.
+- CI artifacts: diagnostics `16507582802`, Room schema `16507329646`, debug APK `16507229561`, signed release APK `16507056535`. Artifacts were not distributed.
+- No actual media playback or Xiaomi 14 acceptance is claimed. Next gate is real V01–V03 user-device validation. No engine selected; LibVLC audit remains outstanding; mpv remains conditional.
