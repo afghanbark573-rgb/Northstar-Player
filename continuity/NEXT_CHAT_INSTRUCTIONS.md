@@ -255,3 +255,14 @@ Package/application ID `com.northstar.player`; preserve permanent signing identi
 6. Keep mpv out of integration until a demonstrated Media3/LibVLC gap or required styled-subtitle feature justifies JNI/native build complexity. Its Android port is not an importable AAR.
 7. Xiaomi 14 playback corpus testing remains unverified. Physical USB/SD provider behavior, actual picker/persisted-grant lifecycle, signed install-over-existing and manual pull gesture remain separate device gates.
 8. Preserve package ID/signing identity, local-first privacy, AMOLED black-and-white design, exactly three library modes, eight product areas as one coordinated release, and no intermediate APK distribution. Never claim device acceptance from CI.
+
+
+## Latest restart instructions — 11 December 2026, Media3 benchmark adapter
+
+1. Inspect live branch heads first. Latest native HEAD recorded: `cfa9a64ea5f062b8d6f9edafb324a8330dbe5d5a`.
+2. Poll exact-head CI run [48754501617](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48754501617). Also review URI-hardening run [48754481119](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48754481119). Run [48753907979](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48753907979) already showed debug unit/build and signed release/signature steps passed, but Room migration instrumentation was still pending at the checkpoint.
+3. Read `PLAYER_ENGINE_BENCHMARK.md`, `PLAYER_ENGINE_FEASIBILITY.md`, `android/benchmark/README.md`, `PlaybackBenchmarkRunner.kt`, `Media3BenchmarkAdapter.kt`, `PlaybackBenchmarkRunnerTest.kt` and native `PROJECT_STATUS.md`.
+4. The runner is debug-only and engine-neutral. Media3 adapter requires a visible `PlayerView`, main-thread calls, and local content/file URIs. Audio-start may be null; battery is not measured; seek timing is discontinuity response, not first post-seek frame. No real-media result exists.
+5. Next task: after exact-head CI, create a minimal debug-only driver/screen or instrumentation fixture to select local corpus media and invoke the Media3 adapter. Add real playback measurements for V01–V03 first, with identical URI access and explicit NOT_TESTED for unavailable corpus files. Do not treat fake-adapter unit tests as decoder evidence.
+6. Keep LibVLC as primary challenger but do not add dependency until exact AAR version, ABI contents, APK size delta, transitive components and license/notice obligations are audited. mpv stays conditional; no engine selection yet.
+7. Preserve local-first privacy, package ID/signing identity, no intermediate APK distribution, exactly three Library modes, eight coordinated product areas and all outstanding USB/SD, SAF, install-over-existing and pull-gesture device gates.
