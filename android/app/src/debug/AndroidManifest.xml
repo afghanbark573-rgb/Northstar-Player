@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name="com.northstar.player.benchmark.PlaybackBenchmarkActivity"
+            android:exported="false"
+            android:label="Playback benchmark"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+        <provider
+            android:name="com.northstar.player.data.storage.TestSafDocumentsProvider"
+            android:authorities="com.northstar.player.test.documents"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS" />
+    </application>
+</manifest>
