@@ -2,9 +2,14 @@
     <application>
         <activity
             android:name="com.northstar.player.benchmark.PlaybackBenchmarkActivity"
-            android:exported="false"
-            android:label="Playback benchmark"
-            android:theme="@android:style/Theme.Material.NoActionBar" />
+            android:exported="true"
+            android:label="Playback benchmark (debug)"
+            android:theme="@android:style/Theme.Material.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
         <provider
             android:name="com.northstar.player.data.storage.TestSafDocumentsProvider"
             android:authorities="com.northstar.player.test.documents"
