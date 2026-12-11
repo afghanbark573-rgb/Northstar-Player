@@ -739,3 +739,30 @@ The next approved implementation-sequence milestone is Milestone 3 — Player en
 5. Preserve no-intermediate-APK policy and the eight-area coordinated public release.
 
 Physical USB/SD behavior, actual picker/persisted-grant lifecycle, Xiaomi 14 acceptance, signed install-over-existing and manual pull gesture remain separate unverified device gates.
+
+
+---
+
+# CURRENT CHECKPOINT UPDATE — 11 DECEMBER 2026
+
+## Candidate-neutral runner and first concrete Media3 adapter
+
+- Added `PlaybackBenchmarkRunner.kt` in the debug source set. It runs open → prepare → play → seek → metrics → close against a candidate-neutral `PlaybackBenchmarkAdapter` / `PlaybackBenchmarkSession` contract.
+- Added `Media3BenchmarkAdapter.kt` using the existing Media3 dependency and a visible `PlayerView`. It is debug-only and accepts local `content://` / `file://` URIs only. No new engine dependency was added.
+- Added runner tests covering successful orchestration, inaccurate seek, failed open, missing first frame and cleanup on coroutine cancellation. Cleanup uses `NonCancellable` so an opened player is still closed after cancellation.
+- Measurement boundaries are documented in `android/benchmark/README.md`: audio startup may be null for silent media; battery delta is not measured; seek timing measures Media3's seek-discontinuity response, not first decoded post-seek frame; track switching, subtitles, rotation, long-run thermals and stall-rate tests remain unimplemented.
+- The adapter is not yet invoked by a benchmark Activity or real-media fixture. No actual playback compatibility has been measured. CI fake-adapter tests validate runner behavior only.
+
+## CI evidence and pending state
+
+- Runner/test source SHA: `fdceb055732e48628f94852f3a9278fa6ec917a1`. Run [48753907979](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48753907979): debug unit-test/build step passed; signed release build and apksigner v2 verification passed; release artifact ID `16504218515`. Room migration instrumentation was still in progress when this note was written.
+- Local-only URI hardening commit: `94a625440749adcbf3c12d3fd77898e37091e96b`; CI run [48754481119](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48754481119) was in progress.
+- Latest documentation/native HEAD: `cfa9a64ea5f062b8d6f9edafb324a8330dbe5d5a`; exact-head CI run [48754501617](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48754501617) was in progress. Poll this exact run before claiming latest CI success.
+- Signer certificate SHA-256 remains `4981c9419f200ec3f21b5b9ce2a23d7f98f054dfbf6d284b20899431ac60c8f5`. No APK distributed.
+
+## Engine and product gates
+
+- No playback engine is selected. Media3 remains the existing baseline; LibVLC is the primary challenger; mpv remains conditional.
+- No production playback code, dependency, manifest or permission changes. No benchmark screen yet, no real media playback through the adapter, and no Xiaomi 14 acceptance.
+- Next: verify exact-head CI; add a minimal debug-only driver to invoke Media3 adapter with local corpus files; improve seek/startup measurement semantics; then audit a pinned LibVLC AAR, native ABI footprint, transitive dependencies and license/notice obligations before integration.
+- Preserve no-intermediate-APK distribution, permanent signing identity, local-first/no-auto-upload behavior, exactly three Library modes and the one coordinated public release requirement. USB/SD, persisted SAF lifecycle, install-over-existing and manual pull gesture remain independent physical-device gates.
