@@ -1,5 +1,8 @@
 package com.northstar.player.benchmark
 
+import kotlinx.coroutines.async
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -68,6 +71,24 @@ class PlaybackBenchmarkRunnerTest {
     }
 
     @Test
+    fun cancellationStillClosesAnOpenedSession() = runBlocking {
+        val session = FakeSession(playDelayMs = 5_000)
+        val task = async {
+            PlaybackBenchmarkRunner().runBasicCase(
+                adapter = FakeAdapter(session),
+                caseId = "V01",
+                source = BenchmarkMediaSource("content://test/video/1", "sample.mp4"),
+                playbackDurationMs = 5_000,
+                seekPositionMs = 2_000
+            )
+        }
+
+        delay(50)
+        task.cancelAndJoin()
+        assertTrue(session.closed)
+    }
+
+    @Test
     fun missingFirstFrameCannotBeReportedAsPass() = runBlocking {
         val session = FakeSession(prepareResult = BenchmarkPrepareResult(null, null))
         val result = PlaybackBenchmarkRunner().runBasicCase(
@@ -98,13 +119,17 @@ class PlaybackBenchmarkRunnerTest {
 
     private class FakeSession(
         private val prepareResult: BenchmarkPrepareResult = BenchmarkPrepareResult(120, 160),
-        private val seekResult: BenchmarkSeekResult = BenchmarkSeekResult(85, 2_050)
+        private val seekResult: BenchmarkSeekResult = BenchmarkSeekResult(85, 2_050),
+        private val playDelayMs: Long = 0
     ) : PlaybackBenchmarkSession {
         var closed = false
             private set
 
         override suspend fun prepare() = prepareResult
-        override suspend fun playFor(durationMs: Long) = durationMs
+        override suspend fun playFor(durationMs: Long): Long {
+            if (playDelayMs > 0) delay(playDelayMs)
+            return durationMs
+        }
         override suspend fun seekTo(positionMs: Long) = seekResult
         override suspend fun runtimeMetrics() = BenchmarkRuntimeMetrics(memoryMb = 42.0)
         override suspend fun close() {
