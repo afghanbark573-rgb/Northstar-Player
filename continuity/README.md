@@ -168,3 +168,7 @@ Corrected thumbnail source CI is green (run [#116](https://github.com/afghanbark
 
 ## 8 December 2026 checkpoint — playback engine work
 The playback benchmark catalogue/results-ledger foundation passed corrected CI run [47873461768](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/47873461768) on native commit `c9e3fc5746480d06b17546a6c9573748bf03a259`. See the final section of the master continuation pack and native `PLAYER_ENGINE_FEASIBILITY.md`. No engine is selected; no playback runner or device playback acceptance exists yet. Continue from the live branch and follow `NEXT_CHAT_INSTRUCTIONS.md`.
+
+
+## 11 December 2026 — first concrete adapter
+The debug-only candidate-neutral runner and Media3 adapter are now present. See the latest native `PROJECT_STATUS.md` and the 11 December section in the master continuation pack for exact commit and CI state. The adapter has not yet been run against real media; no compatibility result or engine selection is claimed.
