@@ -281,3 +281,12 @@ The 11 December status documentation update itself is native commit `88a8805c151
 5. Next gate: controlled Xiaomi 14 V01–V03 tests using the fixed corpus and the debug driver. Capture CSV plus device observations; mark unavailable files/metrics NOT TESTED. Validate local content URI and persisted/temporary grant behavior. Seek measurement is discontinuity callback latency, not first decoded frame; audio may be null; battery is not measured.
 6. If real tests expose bugs or invalid metrics, fix the debug harness and rerun exact-head CI before V04–V10. Do not add LibVLC until pinned AAR/ABI/dependency/license audit is complete; mpv remains conditional; no engine selected.
 7. Keep physical USB/SD, persisted SAF lifecycle, signed install-over-existing and Private Library long-pull separate. Preserve package/signing identity, local-first privacy, AMOLED monochrome design, three Library modes, eight-area coordinated release and no intermediate APK distribution.
+
+
+## Follow-up CI gate — 11 December 2026, first-frame clock correction
+
+1. Native source commit `ba14b2c67472eca4bac78d41f4ceeae50c0d4343` fixes first-frame latency to use monotonic elapsed time at callback arrival.
+2. Poll workflow [48758479887](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48758479887) for exact commit `ba14b2c67472eca4bac78d41f4ceeae50c0d4343`. At checkpoint, debug unit/build was still running; release build failed before packaging due Maven Central HTTP 429 resolving coroutines.
+3. Once the workflow completes, inspect debug tests/build and Room instrumentation. Retry only the failed release job if the failure remains the transient Maven 429. Confirm apksigner certificate SHA-256 remains `4981c9419f200ec3f21b5b9ce2a23d7f98f054dfbf6d284b20899431ac60c8f5`.
+4. Do not mark the clock correction verified until all gates pass. No actual media or Xiaomi 14 test is claimed.
+5. After CI passes, update native status and this archive, then proceed to the real V01–V03 device test gate. Do not distribute intermediate APKs.
