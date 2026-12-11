@@ -968,3 +968,18 @@ The next approved implementation-sequence milestone is Milestone 3 — Player en
 
 ### Commit-reference clarification — 11 December 2026
 The 11 December status documentation update itself is native commit `88a8805c151b558a88d1d83e6c5485a058eab3c5`. It changes `PROJECT_STATUS.md` only; the latest Android source/documentation head remains `cfa9a64ea5f062b8d6f9edafb324a8330dbe5d5a`, validated by exact-head CI run [48754501617](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48754501617), which was still running at this checkpoint.
+
+
+## Debug-only Media3 benchmark driver — CI verified — 11 December 2026
+
+- Native source/documentation HEAD: `e7d8184e87b558233ea96d3bc52a317cacd20827` on `phase-0/release-signing`.
+- Added `PlaybackBenchmarkActivity.kt` under `src/debug` and registered it only in `src/debug/AndroidManifest.xml` as a separate debug launcher entry. It is not added to the production manifest or regular Library navigation.
+- Driver supports local system-picker selection, V01–V03 manual case assignment, configurable seek target, one 5-second Media3 benchmark pass, on-screen measurement summary and CSV export. It attempts to persist the document read grant; temporary access may be all a provider allows.
+- Updated `android/benchmark/README.md` with launch steps, measurement boundaries and limitations. The Activity does not verify codecs/container labels; corpus assignment remains manual.
+- Exact-HEAD CI run [48755892926](https://github.com/afghanbark573-rgb/Northstar-Player/actions/runs/48755892926) completed **success** on the exact HEAD above. Debug unit tests and debug APK build passed. Emulator API 35 instrumentation completed **5/5 passed, 0 failed, 0 skipped**. Signed release build and `apksigner` verification passed.
+- Release signature is unchanged: APK Signature Scheme v2; one RSA 4096-bit signer; certificate SHA-256 `4981c9419f200ec3f21b5b9ce2a23d7f98f054dfbf6d284b20899431ac60c8f5`.
+- CI artifacts: diagnostics `16507582802`; Room schema `16507329646`; debug APK `16507229561`; signed release APK `16507056535`. These are CI artifacts only and were not distributed. No intermediate APK distribution is authorized.
+- This validates compilation, unit tests, emulator instrumentation and signing only. No actual V01–V03 media playback was executed; no Xiaomi 14 acceptance or engine compatibility result is claimed.
+- No new engine dependency or production playback/library change was made. Media3 remains current baseline; LibVLC remains the primary challenger pending pinned AAR/ABI/dependency/license audit; mpv remains conditional. No engine selected.
+- Next gate: real controlled V01–V03 playback observations on Xiaomi 14, including file URI access/grant behavior and review of measurement validity. The driver is currently manually invoked from its separate debug launcher. If any real playback case fails or a measurement is unreliable, fix and rerun CI before expanding to V04–V10.
+- Other independent device gates remain: physical USB/SD behavior, actual picker/persisted-grant lifecycle, signed install-over-existing, and manual Private Library long-pull. Preserve local-first privacy, package/signing identity, AMOLED monochrome direction, exactly three Library modes, eight coordinated product areas and no intermediate APK distribution.
