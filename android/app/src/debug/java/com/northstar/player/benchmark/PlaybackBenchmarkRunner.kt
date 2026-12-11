@@ -1,7 +1,9 @@
 package com.northstar.player.benchmark
 
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 
 /**
@@ -124,7 +126,9 @@ class PlaybackBenchmarkRunner(
             val closingSession = session
             if (closingSession != null) {
                 try {
-                    withTimeout(operationTimeoutMs) { closingSession.close() }
+                    withContext(NonCancellable) {
+                        withTimeout(operationTimeoutMs) { closingSession.close() }
+                    }
                 } catch (closeError: Exception) {
                     if (failureMessage == null) {
                         failedStage = "close"
